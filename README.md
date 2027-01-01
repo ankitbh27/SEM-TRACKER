@@ -19,7 +19,7 @@ A clean, lightweight Android app built to help college students stay on top of t
 4. If prompted, allow installation from unknown sources (or tap **More details → Install anyway** on the Google Play Protect dialog).
 5. Tap **Install** (or **Update** if you already have an older version installed).
 
-> **Note:** Because this is a debug build (`app-debug.apk`), Android may show a Play Protect warning on first install.
+> **Note:** Because this is a debug build (`semtrack.apk`), Android may show a Play Protect warning on first install.
 
 ---
 
