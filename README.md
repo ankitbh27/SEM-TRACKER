@@ -14,7 +14,7 @@ A clean, lightweight Android app built to help college students stay on top of t
 ## Download & Install
 
 1. Go to the [**Latest Release**](https://github.com/ankitbh27/SEM-TRACKER/releases/latest).
-2. Under **Assets**, tap `app-debug.apk` to download it.
+2. Under **Assets**, tap `semtrack.apk` to download it.
 3. Open the downloaded file on your Android phone.
 4. If prompted, allow installation from unknown sources (or tap **More details → Install anyway** on the Google Play Protect dialog).
 5. Tap **Install** (or **Update** if you already have an older version installed).
