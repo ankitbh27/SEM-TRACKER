@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.json">
+  <title>SEMESTER — Academic Tracker</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'mono-white': '#FFFFFF',
+            'mono-offwhite': '#F7F7F7',
+            'mono-light': '#E5E5E5',
+            'mono-mid': '#A0A0A0',
+            'mono-dark': '#333333',
+            'mono-nearblack': '#171717',
+            'mono-black': '#000000',
+            'light-background': '#FFFFFF',
+            'light-on-background': '#000000',
+            'light-surface': '#F7F7F7',
+            'light-on-surface': '#000000',
+            'light-surface-variant': '#E5E5E5',
+            'light-on-surface-variant': '#333333',
+            'light-primary': '#000000',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#E5E5E5',
+            'light-on-primary-container': '#171717',
+            'light-outline': '#E5E5E5',
+            'light-outline-variant': '#E5E5E5',
+            'dark-background': '#000000',
+            'dark-on-background': '#FFFFFF',
+            'dark-surface': '#171717',
+            'dark-on-surface': '#FFFFFF',
+            'dark-surface-variant': '#333333',
+            'dark-on-surface-variant': '#A0A0A0',
+            'dark-primary': '#FFFFFF',
+            'dark-on-primary': '#000000',
+            'dark-primary-container': '#333333',
+            'dark-on-primary-container': '#FFFFFF',
+            'dark-outline': '#333333',
+            'dark-outline-variant': '#333333',
+          },
+          borderRadius: {
+            'sm': '8px',
+            'DEFAULT': '12px',
+            'md': '16px',
+            'lg': '20px',
+            'full': '9999px',
+          },
+          spacing: {
+            'xs': '4px',
+            'sm': '8px',
+            'md': '16px',
+            'lg': '24px',
+            'xl': '32px',
+            '2xl': '48px',
+          },
+          fontFamily: {
+            'display': ['"Red Hat Text"', 'sans-serif'],
+            'headline': ['"Red Hat Text"', 'sans-serif'],
+            'title': ['"Instrument Sans"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'],
+            'label': ['"Instrument Sans"', 'sans-serif'],
+            'mono': ['"Spline Sans Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '500' }],
+            'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+            'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '500' }],
+            'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '500' }],
+            'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '500' }],
+            'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '500' }],
+            'title-md': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '500' }],
+            'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.15px', fontWeight: '500' }],
+            'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.15px', fontWeight: '400' }],
+            'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .mono-nav-glass {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid #E5E5E5;
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.12);
+    }
+    html.dark .mono-nav-glass {
+      background: rgba(23, 23, 23, 0.86);
+      border: 1px solid #333333;
+      box-shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.65);
+    }
+    .mono-modal-glass {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border-top: 1px solid #E5E5E5;
+    }
+    html.dark .mono-modal-glass {
+      background: rgba(23, 23, 23, 0.94);
+      border-top: 1px solid #333333;
+    }
+    html, body {
+      overscroll-behavior-y: contain;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .safe-top-bar {
+      padding-top: calc(env(safe-area-inset-top, 0px) + 8px);
+      padding-left: calc(env(safe-area-inset-left, 0px) + 20px);
+      padding-right: calc(env(safe-area-inset-right, 0px) + 20px);
+    }
+    .safe-main {
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 104px);
+    }
+    .safe-bottom-nav {
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+      padding-left: calc(env(safe-area-inset-left, 0px) + 16px);
+      padding-right: calc(env(safe-area-inset-right, 0px) + 16px);
+    }
+    .safe-modal-sheet {
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 24px);
+    }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background antialiased">
+  <div class="min-h-[100dvh] w-full max-w-[430px] mx-auto flex flex-col justify-between">
+
+    <!-- Top Safe-Area Header & Dynamic Island-style Pill -->
+    <div class="sticky top-0 z-30 safe-top-bar pb-sm flex items-center justify-between bg-light-background/90 dark:bg-dark-background/90 backdrop-blur-md">
+      <div class="w-12 h-12 flex items-center justify-start">
+        <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tracking-tight">SEM 2</span>
+      </div>
+      <div class="w-[108px] h-7 rounded-full bg-mono-black border border-light-outline dark:border-dark-outline flex items-center justify-between px-sm shadow-sm" aria-hidden="true">
+        <span class="w-1.5 h-1.5 rounded-full bg-mono-mid"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-mono-nearblack border border-mono-dark"></span>
+      </div>
+      <div class="w-12 h-12 flex items-center justify-end">
+        <button id="theme-toggle" type="button" aria-label="Toggle dark mode" class="w-12 h-12 rounded-full inline-flex items-center justify-center hover:bg-light-surface dark:hover:bg-dark-surface text-light-on-background dark:text-dark-on-background">
+          <span id="theme-icon" class="material-symbols-outlined text-[20px]">dark_mode</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Content Area (Switched by Tab) -->
+    <main id="app-main" class="px-md pt-sm safe-main flex flex-col gap-lg flex-1">
+      <!-- Rendered dynamically by app.js -->
+    </main>
+
+    <!-- Edit / Add Lab Bottom Sheet -->
+    <div id="lab-sheet" hidden class="fixed inset-0 z-50 flex items-end justify-center bg-mono-black/50">
+      <form id="lab-form" class="mono-modal-glass w-full max-w-[390px] rounded-t-lg p-lg flex flex-col gap-sm">
+        <div class="flex items-center justify-between">
+          <h2 id="lab-sheet-title" class="font-headline text-title-lg text-light-on-background dark:text-dark-on-background">Edit Practical</h2>
+          <button id="close-lab-sheet" type="button" aria-label="Close practical modal" class="w-11 h-11 rounded-full inline-flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-sm">
+          <input id="l-exp" type="text" required placeholder="Exp 05" class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-sm px-md min-h-[44px] font-body text-body-md text-light-on-background dark:text-dark-on-background">
+          <input id="l-title" type="text" required placeholder="Experiment title" class="col-span-2 bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-sm px-md min-h-[44px] font-body text-body-md text-light-on-background dark:text-dark-on-background">
+        </div>
+
+        <select id="l-subject" class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-sm px-md min-h-[44px] font-body text-body-md text-light-on-background dark:text-dark-on-background"></select>
+
+        <div class="grid grid-cols-2 gap-sm">
+          <select id="l-status" class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-sm px-md min-h-[44px] font-body text-body-md text-light-on-background dark:text-dark-on-background">
+            <option value="pending">Pending</option>
+            <option value="in_progress">In progress</option>
+            <option value="performed">Performed</option>
+            <option value="record_completed">Record completed</option>
+            <option value="submitted">Submitted</option>
+          </select>
+          <input id="l-date" type="date" class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-sm px-md min-h-[44px] font-body text-body-md text-light-on-background dark:text-dark-on-background">
+        </div>
+
+        <div class="grid grid-cols-2 gap-sm">
+          <select id="l-viva" class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-sm px-md min-h-[44px] font-body text-body-md text-light-on-background dark:text-dark-on-background">
+            <option value="Not prepared">Viva: Not prepared</option>
+            <option value="In review">Viva: In review</option>
+            <option value="Ready">Viva: Ready</option>
+          </select>
+          <select id="l-record" class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-sm px-md min-h-[44px] font-body text-body-md text-light-on-background dark:text-dark-on-background">
+            <option value="Pending">Record: Pending</option>
+            <option value="Drafted">Record: Drafted</option>
+            <option value="Submitted">Record: Submitted</option>
+          </select>
+        </div>
+
+        <textarea id="l-notes" rows="2" placeholder="Practical notes & observations..." class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-sm p-md font-body text-body-md text-light-on-background dark:text-dark-on-background"></textarea>
+
+        <div class="flex items-center gap-sm pt-xs">
+          <button id="delete-lab-btn" type="button" class="border border-light-outline dark:border-dark-outline text-light-on-surface-variant dark:text-dark-on-surface-variant min-h-[44px] px-md rounded-full font-label text-label-lg">Delete</button>
+          <button type="submit" class="flex-1 bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary min-h-[44px] rounded-full font-label text-label-lg">Save Practical</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Add / Edit Task Bottom Sheet -->
+    <div id="task-sheet" hidden class="fixed inset-0 z-50 flex items-end justify-center bg-mono-black/50">
+      <form id="task-form" class="mono-modal-glass w-full max-w-[390px] rounded-t-lg p-lg flex flex-col gap-sm">
+        <div class="flex items-center justify-between">
+          <h2 id="task-sheet-title" class="font-headline text-title-lg text-light-on-background dark:text-dark-on-background">Add Task</h2>
+          <button id="close-task-sheet" type="button" aria-label="Close task modal" class="w-11 h-11 rounded-full inline-flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <input id="t-title" type="text" required placeholder="Task title (e.g. Solve Fourier PYQs)" class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-sm px-md min-h-[44px] font-body text-body-md text-light-on-background dark:text-dark-on-background">
+
+        <select id="t-subject" class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-sm px-md min-h-[44px] font-body text-body-md text-light-on-background dark:text-dark-on-background"></select>
+
+        <div class="grid grid-cols-3 gap-sm">
+          <select id="t-category" class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-sm px-sm min-h-[44px] font-body text-body-md text-light-on-background dark:text-dark-on-background">
+            <option value="Assignment">Assignment</option>
+            <option value="Exam Prep">Exam Prep</option>
+            <option value="Lab Record">Lab Record</option>
+            <option value="Viva">Viva</option>
+          </select>
+          <select id="t-priority" class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-sm px-sm min-h-[44px] font-body text-body-md text-light-on-background dark:text-dark-on-background">
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+          <input id="t-due" type="date" class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-sm px-sm min-h-[44px] font-body text-body-md text-light-on-background dark:text-dark-on-background">
+        </div>
+
+        <div class="flex items-center gap-sm pt-xs">
+          <button id="delete-task-btn" type="button" class="border border-light-outline dark:border-dark-outline text-light-on-surface-variant dark:text-dark-on-surface-variant min-h-[44px] px-md rounded-full font-label text-label-lg">Delete</button>
+          <button type="submit" class="flex-1 bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary min-h-[44px] rounded-full font-label text-label-lg">Save Task</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Floating Bottom Navigation Bar -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-40 safe-bottom-nav pt-md pointer-events-none flex flex-col items-center bg-gradient-to-t from-light-background via-light-background/90 to-transparent dark:from-dark-background dark:via-dark-background/90 dark:to-transparent">
+      <nav aria-label="Primary navigation" class="mono-nav-glass pointer-events-auto w-full rounded-full p-xs grid grid-cols-5 gap-xs">
+        <button data-tab="home" type="button" class="nav-btn min-h-[48px] rounded-full flex flex-col items-center justify-center gap-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-[20px]">home</span>
+          <span class="font-label text-label-sm">Home</span>
+        </button>
+        <button data-tab="subjects" type="button" class="nav-btn min-h-[48px] rounded-full flex flex-col items-center justify-center gap-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-[20px]">menu_book</span>
+          <span class="font-label text-label-sm">Subjects</span>
+        </button>
+        <button data-tab="tasks" type="button" class="nav-btn min-h-[48px] rounded-full flex flex-col items-center justify-center gap-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-[20px]">assignment</span>
+          <span class="font-label text-label-sm">Tasks</span>
+        </button>
+        <button data-tab="labs" type="button" class="nav-btn min-h-[48px] rounded-full flex flex-col items-center justify-center gap-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-[20px]">science</span>
+          <span class="font-label text-label-sm">Labs</span>
+        </button>
+        <button data-tab="progress" type="button" class="nav-btn min-h-[48px] rounded-full flex flex-col items-center justify-center gap-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-[20px]">bar_chart</span>
+          <span class="font-label text-label-sm">Progress</span>
+        </button>
+      </nav>
+    </div>
+
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

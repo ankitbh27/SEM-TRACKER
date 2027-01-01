@@ -1,0 +1,11 @@
+{
+  "name": "SEMESTER — Academic Tracker",
+  "short_name": "SEMESTER",
+  "description": "Curriculum, Syllabus, Labs & PYQ Tracker",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
+  "orientation": "portrait",
+  "icons": []
+}
